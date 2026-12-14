@@ -1,0 +1,18 @@
+# Inputs & Outputs (kept local, never published)
+InputFiles/*
+!InputFiles/.gitkeep
+docs/*
+!docs/.gitkeep
+
+# Caches & temporary files
+.mermaid_cache/
+__pycache__/
+*.py[cod]
+*.tmp
+*.log
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
