@@ -3,7 +3,7 @@
 ## Mandatory Workflows
 
 1. **Incremental Input Ingestion:**
-   Whenever new files are added to `InputFiles/` or the user asks to ingest new operational data/documents, you **MUST** read and follow:
+   Whenever new files are added to `InputFiles/`, or the user pastes operational feedback/conversations (WhatsApp, Slack, e-mail) or asks to ingest new data, you **MUST** read and follow:
    - `.agents/skills/sop-incremental-ingestion/SKILL.md`
    - `.agents/skills/sop-standardization/SKILL.md`
 

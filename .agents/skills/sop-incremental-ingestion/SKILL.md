@@ -15,7 +15,8 @@ Activate this skill (alongside `sop-standardization`) whenever new files are pla
 
 ## Step-by-Step Procedure
 
-### 1. Detect Uncataloged Inputs
+### 1. Capture Raw Text Inputs & Detect Uncataloged Inputs
+- **Raw text inputs (WhatsApp, Slack, E-mail, meeting notes):** Whenever the user pastes operational feedback or conversations directly in chat, save the verbatim text first into a new file in `InputFiles/` named `YYYY-MM-DD_Titulo_Corto_Descriptivo.md` (using the date of the feedback/conversation).
 - List all files in `InputFiles/`.
 - Read `docs/md/governanca/01_inventario_inputs.md` and compare filenames against `1. Matriz Resumo dos Arquivos`.
 - Isolate only the files not yet cataloged.
@@ -62,7 +63,14 @@ uv run --with python-docx --with requests --with pillow python ".agents\skills\s
 uv run --with requests python ".agents\skills\sop-standardization\scripts\export_pdf.py" <files> --out-dir "docs\pdf\areas"
 ```
 
-### 7. Final Report to the User
+### 7. Sync Deliverables to Google Drive (`Gaia360 / POP`)
+When the user confirms syncing updated deliverables to Google Drive (using the `gdrive` plugin CLI):
+- Target the `Gaia360 / POP` folder tree (`md/`, `docx/`, `pdf/`, each with `governanca/`, `macro/`, `areas/`).
+- List each target folder first with `gdrive --json readonly ls <FOLDER_ID>`.
+- For files that already exist by exact name, update **in-place** (`gdrive mutate update <FILE_ID> <local_path>`) to preserve Drive IDs, links, and permissions; for brand-new files, use `gdrive mutate upload <local_path> --parent <FOLDER_ID>`.
+- If the Drive API returns `RATE_LIMIT_EXCEEDED` during bulk updates, retry with backoff (e.g., `15s` increments) until all modified `.md`, `.docx`, and `.pdf` files are synced.
+
+### 8. Final Report to the User
 In your final chat response (not inside the files), list:
 1. Summary of the new inputs added to `docs/md/governanca/01_inventario_inputs.md`.
 2. **Every** process in the repository (Macro + all Area POPs) explicitly classified as:
